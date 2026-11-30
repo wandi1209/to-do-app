@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "121519061562",
+    "project_id": "todo-wandidev",
+    "storage_bucket": "todo-wandidev.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:121519061562:android:7276e6c0e69e0da8add303",
+        "android_client_info": {
+          "package_name": "com.wandidev.to_do_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "121519061562-oichq3221c9ql9l5r0qdkoqn0ngf9lfm.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.wandidev.to_do_app",
+            "certificate_hash": "112028eeb814ab8a659857c96af965979502b937"
+          }
+        },
+        {
+          "client_id": "121519061562-35b5jgb4td7c2nlncgr6q66q9fqgmu70.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBaBRBL0u6zsRob-V_hBRPhk29EWljrb9M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "121519061562-35b5jgb4td7c2nlncgr6q66q9fqgmu70.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "121519061562-g17hg0bdqhf7pd74qr97b5jcmllverbi.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.wandidev.toDoApp"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,69 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // A user may only ever touch documents under their own uid.
+    match /users/{userId} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == userId;
+      }
+      function isName(field, maxLength) {
+        return field is string && field.size() > 0 && field.size() <= maxLength;
+      }
+
+      allow read, write: if isOwner();
+
+      match /categories/{categoryId} {
+        allow read: if isOwner();
+        // The default category is the one place a task can always belong, so
+        // it is protected here rather than only in the UI.
+        allow delete: if isOwner() && resource.data.isDefault != true;
+        allow create, update: if isOwner()
+                              && isName(request.resource.data.name, 60);
+      }
+
+      match /todos/{todoId} {
+        // Mirrors TaskStatus.ids in lib/models/task_status.dart.
+        function validStatus() {
+          return request.resource.data.status in
+                 ['backlog', 'todo', 'in_progress', 'done', 'archived'];
+        }
+        // categoryName is a deliberate copy, not a reference: deleting a
+        // category must leave the label on tasks already filed under it.
+        function validCategory() {
+          return (request.resource.data.categoryId == null
+                  || request.resource.data.categoryId is string)
+                 && (request.resource.data.categoryName == null
+                     || isName(request.resource.data.categoryName, 60));
+        }
+        // Mirrors Recurrence.ids in lib/models/recurrence.dart.
+        function validRepeat() {
+          return !('repeat' in request.resource.data)
+                 || request.resource.data.repeat in
+                    ['none', 'daily', 'weekly', 'monthly'];
+        }
+        function validDetails() {
+          return (request.resource.data.description == null
+                  || (request.resource.data.description is string
+                      && request.resource.data.description.size() <= 5000))
+                 && (request.resource.data.deadline == null
+                     || request.resource.data.deadline is timestamp);
+        }
+
+        allow read, delete: if isOwner();
+        allow create: if isOwner()
+                      && validStatus()
+                      && validCategory()
+                      && validDetails()
+                      && validRepeat()
+                      && isName(request.resource.data.title, 500);
+        allow update: if isOwner()
+                      && validCategory()
+                      && validDetails()
+                      && validRepeat()
+                      && (!('status' in request.resource.data)
+                          || validStatus());
+      }
+    }
+  }
+}

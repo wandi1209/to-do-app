@@ -1,0 +1,1 @@
+{"firestore":{"rules":"firestore.rules"},"flutter":{"platforms":{"android":{"default":{"projectId":"todo-wandidev","appId":"1:121519061562:android:7276e6c0e69e0da8add303","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"todo-wandidev","configurations":{"android":"1:121519061562:android:7276e6c0e69e0da8add303"}}}}}}
